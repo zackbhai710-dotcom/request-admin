@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<title>Request Admin • App Manager</title>
+
+<style>
+:root{
+  --bg:#06070d;
+  --panel:#11131b;
+  --panel2:#151823;
+  --line:#252a3b;
+  --text:#f5f7ff;
+  --muted:#858da8;
+  --accent:#6c4cff;
+  --accent2:#008cff;
+  --ok:#16d99a;
+  --danger:#ff4d67;
+  --shadow:0 24px 70px rgba(0,0,0,.45);
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 10% 0%,rgba(108,76,255,.18),transparent 30%),
+    radial-gradient(circle at 95% 8%,rgba(0,140,255,.12),transparent 28%),
+    var(--bg);
+}
+
+.container{
+  width:min(1080px,calc(100% - 28px));
+  margin:auto;
+  padding:28px 0 60px;
+}
+
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:22px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.logo{
+  width:48px;
+  height:48px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 12px 35px rgba(84,73,255,.3);
+  font-size:23px;
+}
+
+h1{
+  font-size:clamp(25px,5vw,38px);
+  margin:0;
+  letter-spacing:-.8px;
+}
+
+.sub{
+  color:var(--muted);
+  margin-top:5px;
+  font-size:14px;
+}
+
+.badge{
+  border:1px solid #26304b;
+  background:#0d111b;
+  color:#9ca7c6;
+  border-radius:999px;
+  padding:9px 13px;
+  font-size:12px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1.35fr .85fr;
+  gap:20px;
+}
+
+.card{
+  background:linear-gradient(
+    180deg,
+    rgba(21,24,35,.95),
+    rgba(13,15,23,.97)
+  );
+  border:1px solid var(--line);
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+
+.cardHead{
+  padding:25px 25px 15px;
+}
+
+.cardHead h2{
+  margin:0;
+  font-size:22px;
+}
+
+.cardHead p{
+  margin:7px 0 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+}
+
+.form{
+  padding:10px 25px 25px;
+}
+
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.field{
+  margin-top:15px;
+}
+
+.field label{
+  display:block;
+  color:#9aa4c4;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  margin:0 0 8px;
+}
+
+input{
+  width:100%;
+  height:52px;
+  border-radius:14px;
+  border:1px solid #2a3044;
+  background:#171a24;
+  color:var(--text);
+  padding:0 15px;
+  outline:none;
+  font-size:15px;
+  transition:.2s;
+}
+
+input::placeholder{
+  color:#515a78;
+}
+
+input:focus{
+  border-color:#6254ff;
+  box-shadow:0 0 0 4px rgba(98,84,255,.12);
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+
+.btn{
+  border:0;
+  border-radius:14px;
+  height:53px;
+  padding:0 18px;
+  color:white;
+  font-weight:800;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.primary{
+  flex:1;
+  background:linear-gradient(
+    100deg,
+    var(--accent),
+    var(--accent2)
+  );
+  box-shadow:0 12px 28px rgba(72,83,255,.22);
+}
+
+.secondary{
+  background:#1a1e2a;
+  border:1px solid #2b3042;
+}
+
+.btn:active{
+  transform:translateY(1px);
+}
+
+.side{
+  padding:0;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  padding:20px;
+}
+
+.stat{
+  background:#151823;
+  border:1px solid #262c3e;
+  border-radius:17px;
+  padding:16px;
+}
+
+.stat b{
+  font-size:23px;
+}
+
+.stat span{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.list{
+  border-top:1px solid var(--line);
+  padding:8px 20px 20px;
+}
+
+.request{
+  padding:15px 5px;
+  border-bottom:1px solid #222737;
+}
+
+.request:last-child{
+  border-bottom:0;
+}
+
+.reqTop{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.reqName{
+  font-weight:800;
+  font-size:14px;
+}
+
+.status{
+  font-size:10px;
+  font-weight:900;
+  border-radius:999px;
+  padding:5px 8px;
+}
+
+.pending{
+  color:#ffd76a;
+  background:#332b0d;
+  border:1px solid #55471a;
+}
+
+.approved{
+  color:#28e7a8;
+  background:#0a3027;
+  border:1px solid #0e5b49;
+}
+
+.rejected{
+  color:#ff7185;
+  background:#34131a;
+  border:1px solid #61212d;
+}
+
+.meta{
+  color:#69728e;
+  font-size:11px;
+  margin-top:7px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.empty{
+  color:#68718d;
+  text-align:center;
+  padding:30px 10px;
+  font-size:13px;
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  transform:translate(-50%,20px);
+  opacity:0;
+  pointer-events:none;
+  background:#151a25;
+  border:1px solid #30374d;
+  color:#fff;
+  border-radius:14px;
+  padding:13px 17px;
+  box-shadow:var(--shadow);
+  transition:.25s;
+  z-index:5;
+  font-size:13px;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+.footer{
+  text-align:center;
+  color:#505a76;
+  font-size:11px;
+  margin-top:18px;
+}
+
+.firebase-status{
+  margin-top:10px;
+  font-size:12px;
+  color:#16d99a;
+}
+
+@media(max-width:800px){
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .row{
+    grid-template-columns:1fr;
+  }
+
+  .container{
+    width:min(100% - 20px,680px);
+    padding-top:18px;
+  }
+
+  .top{
+    align-items:flex-start;
+  }
+
+  .badge{
+    display:none;
+  }
+
+  .cardHead{
+    padding:22px 18px 12px;
+  }
+
+  .form{
+    padding:8px 18px 20px;
+  }
+
+  .stats{
+    padding:15px;
+  }
+
+  .list{
+    padding:8px 15px 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="top">
+
+    <div class="brand">
+
+      <div class="logo">⚡</div>
+
+      <div>
+        <h1>Request Admin</h1>
+
+        <div class="sub">
+          Create and monitor new App ID requests
+        </div>
+
+        <div class="firebase-status">
+          ● Firebase Connected
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="badge">
+      ● FIREBASE ONLINE
+    </div>
+
+  </div>
+
+
+  <div class="grid">
+
+    <section class="card">
+
+      <div class="cardHead">
+
+        <h2>Request New App</h2>
+
+        <p>
+          Enter the app details below.
+          Submitted requests are stored in Firebase.
+        </p>
+
+      </div>
+
+
+      <form id="requestForm" class="form">
+
+        <div class="row">
+
+          <div class="field">
+
+            <label>APP TITLE *</label>
+
+            <input
+              id="appTitle"
+              required
+              maxlength="80"
+              placeholder="Enter app name"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label>APP ID (OPTIONAL)</label>
+
+            <input
+              id="appId"
+              maxlength="40"
+              placeholder="Auto-generated if empty"
+            >
+
+          </div>
+
+        </div>
+
+
+        <div class="field">
+
+          <label>REGISTRATION URL</label>
+
+          <input
+            id="registerUrl"
+            type="url"
+            placeholder="https://example.com/register"
+          >
+
+        </div>
+
+
+        <div class="row">
+
+          <div class="field">
+
+            <label>DEPOSIT LINK</label>
+
+            <input
+              id="depositUrl"
+              type="url"
+              placeholder="https://example.com/deposit"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label>WIN GO URL</label>
+
+            <input
+              id="wingoUrl"
+              type="url"
+              placeholder="https://example.com/wingo"
+            >
+
+          </div>
+
+        </div>
+
+
+        <div class="row">
+
+          <div class="field">
+
+            <label>TELEGRAM URL</label>
+
+            <input
+              id="telegramUrl"
+              type="url"
+              placeholder="https://t.me/yourchannel"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label>IMAGE LINK</label>
+
+            <input
+              id="imageUrl"
+              type="url"
+              placeholder="https://example.com/logo.png"
+            >
+
+          </div>
+
+        </div>
+
+
+        <div class="row">
+
+          <div class="field">
+
+            <label>MINIMUM DEPOSIT (₹)</label>
+
+            <input
+              id="minDeposit"
+              type="number"
+              min="0"
+              placeholder="e.g. 100"
+            >
+
+          </div>
+
+
+          <div class="field">
+
+            <label>YOUR UPI ID</label>
+
+            <input
+              id="upiId"
+              placeholder="e.g. yourname@upi"
+            >
+
+          </div>
+
+        </div>
+
+
+        <div class="field">
+
+          <label>ADMIN NOTE</label>
+
+          <input
+            id="note"
+            maxlength="200"
+            placeholder="Optional note for the reviewer"
+          >
+
+        </div>
+
+
+        <div class="actions">
+
+          <button
+            type="button"
+            class="btn secondary"
+            id="clearBtn"
+          >
+            Clear
+          </button>
+
+
+          <button
+            type="submit"
+            class="btn primary"
+          >
+            🚀 Submit Request
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+
+    <aside class="card side">
+
+      <div class="cardHead">
+
+        <h2>Request Overview</h2>
+
+        <p>Recent submissions from Firebase</p>
+
+      </div>
+
+
+      <div class="stats">
+
+        <div class="stat">
+          <b id="total">0</b>
+          <span>TOTAL</span>
+        </div>
+
+        <div class="stat">
+          <b id="pending">0</b>
+          <span>PENDING</span>
+        </div>
+
+        <div class="stat">
+          <b id="approved">0</b>
+          <span>APPROVED</span>
+        </div>
+
+        <div class="stat">
+          <b id="rejected">0</b>
+          <span>REJECTED</span>
+        </div>
+
+      </div>
+
+
+      <div class="list" id="requestList"></div>
+
+    </aside>
+
+  </div>
+
+
+  <div class="footer">
+    Firebase Database • Zack App Manager
+  </div>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+
+<script type="module">
+
+/* =========================================
+   FIREBASE IMPORTS
+========================================= */
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getDatabase,
+  ref,
+  set,
+  onValue
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+/* =========================================
+   YOUR FIREBASE CONFIG
+========================================= */
+
+const firebaseConfig = {
+
+  apiKey:
+    "AIzaSyDiVAiDOJSYeNtTb3rBlqheqGxNZwZd8po",
+
+  authDomain:
+    "zack-aed86.firebaseapp.com",
+
+  databaseURL:
+    "https://zack-aed86-default-rtdb.firebaseio.com",
+
+  projectId:
+    "zack-aed86",
+
+  storageBucket:
+    "zack-aed86.firebasestorage.app",
+
+  messagingSenderId:
+    "3231686383",
+
+  appId:
+    "1:3231686383:web:1de10425908375348b051a",
+
+  measurementId:
+    "G-6HYJV5T7HV"
+
+};
+
+
+/* =========================================
+   INITIALIZE FIREBASE
+========================================= */
+
+const app = initializeApp(firebaseConfig);
+
+const db = getDatabase(app);
+
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+let requests = [];
+
+
+/* =========================================
+   APP ID GENERATOR
+========================================= */
+
+function makeId(){
+
+  const random =
+    crypto
+      .getRandomValues(new Uint32Array(1))[0]
+      .toString(16)
+      .toUpperCase()
+      .slice(0,8)
+      .padStart(8,"0");
+
+  return "APP-" + random;
+
+}
+
+
+/* =========================================
+   TOAST
+========================================= */
+
+function toast(message){
+
+  $("toast").textContent = message;
+
+  $("toast").classList.add("show");
+
+  setTimeout(() => {
+
+    $("toast").classList.remove("show");
+
+  },2200);
+
+}
+
+
+/* =========================================
+   ESCAPE HTML
+========================================= */
+
+function esc(value){
+
+  return String(value ?? "")
+    .replace(/[&<>"']/g,m => ({
+
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+
+    }[m]));
+
+}
+
+
+/* =========================================
+   LOAD REQUESTS FROM FIREBASE
+========================================= */
+
+const requestsRef = ref(db,"requests");
+
+onValue(
+  requestsRef,
+  snapshot => {
+
+    const data = snapshot.val();
+
+    if(!data){
+
+      requests = [];
+
+    }else{
+
+      requests =
+        Object.values(data);
+
+    }
+
+    render();
+
+  },
+  error => {
+
+    console.error(error);
+
+    toast(
+      "Firebase error: " + error.message
+    );
+
+  }
+);
+
+
+/* =========================================
+   RENDER
+========================================= */
+
+function render(){
+
+  const counts = {
+
+    total: requests.length,
+
+    pending:
+      requests.filter(
+        x => x.status === "pending"
+      ).length,
+
+    approved:
+      requests.filter(
+        x => x.status === "approved"
+      ).length,
+
+    rejected:
+      requests.filter(
+        x => x.status === "rejected"
+      ).length
+
+  };
+
+
+  Object.entries(counts).forEach(
+    ([key,value]) => {
+
+      $(key).textContent = value;
+
+    }
+  );
+
+
+  const list = $("requestList");
+
+
+  if(!requests.length){
+
+    list.innerHTML =
+      '<div class="empty">' +
+      'No requests yet.<br>' +
+      'Submit your first request.' +
+      '</div>';
+
+    return;
+
+  }
+
+
+  list.innerHTML = requests
+    .slice()
+    .reverse()
+    .slice(0,8)
+    .map(x => `
+
+      <div class="request">
+
+        <div class="reqTop">
+
+          <div class="reqName">
+            ${esc(
+              x.title ||
+              x.appTitle ||
+              "Untitled"
+            )}
+          </div>
+
+          <span class="status ${esc(x.status)}">
+            ${esc(x.status)}
+          </span>
+
+        </div>
+
+
+        <div class="meta">
+
+          <span>
+            ${esc(
+              x.appId ||
+              x.id ||
+              ""
+            )}
+          </span>
+
+          <span>
+            ${esc(
+              x.time ||
+              x.createdAt ||
+              ""
+            )}
+          </span>
+
+        </div>
+
+      </div>
+
+    `)
+    .join("");
+
+}
+
+
+/* =========================================
+   SUBMIT REQUEST
+========================================= */
+
+$("requestForm").addEventListener(
+  "submit",
+  async event => {
+
+    event.preventDefault();
+
+
+    const title =
+      $("appTitle")
+      .value
+      .trim();
+
+
+    if(!title){
+
+      toast(
+        "Please enter an app title"
+      );
+
+      return;
+
+    }
+
+
+    /* Generate ONE App ID */
+
+    const enteredId =
+      $("appId")
+      .value
+      .trim();
+
+    const finalAppId =
+      enteredId || makeId();
+
+
+    /* Create request object */
+
+    const newRequest = {
+
+      title: title,
+
+      appTitle: title,
+
+      id: finalAppId,
+
+      appId: finalAppId,
+
+      registerUrl:
+        $("registerUrl")
+        .value
+        .trim(),
+
+      depositUrl:
+        $("depositUrl")
+        .value
+        .trim(),
+
+      wingoUrl:
+        $("wingoUrl")
+        .value
+        .trim(),
+
+      telegramUrl:
+        $("telegramUrl")
+        .value
+        .trim(),
+
+      imageUrl:
+        $("imageUrl")
+        .value
+        .trim(),
+
+      minDeposit:
+        $("minDeposit")
+        .value
+        .trim(),
+
+      upiId:
+        $("upiId")
+        .value
+        .trim(),
+
+      note:
+        $("note")
+        .value
+        .trim(),
+
+      status:
+        "pending",
+
+      createdAt:
+        new Date().toISOString(),
+
+      time:
+        new Date().toLocaleString(),
+
+      owner:
+        "Request Admin"
+
+    };
+
+
+    try{
+
+      /* Save directly under requests/AppID */
+
+      await set(
+        ref(
+          db,
+          "requests/" + finalAppId
+        ),
+        newRequest
+      );
+
+
+      toast(
+        "✅ Request submitted • " +
+        finalAppId
+      );
+
+
+      $("requestForm").reset();
+
+
+    }catch(error){
+
+      console.error(error);
+
+      toast(
+        "❌ Firebase error: " +
+        error.message
+      );
+
+    }
+
+  }
+);
+
+
+/* =========================================
+   CLEAR FORM
+========================================= */
+
+$("clearBtn").onclick = () => {
+
+  $("requestForm").reset();
+
+  toast("Form cleared");
+
+};
+
+
+/* =========================================
+   INITIAL RENDER
+========================================= */
+
+render();
+
+</script>
+
+</body>
+</html>

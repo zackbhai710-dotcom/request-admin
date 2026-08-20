@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>Approve Admin Panel</title>
+
+
+<style>
+
+*{
+  box-sizing:border-box;
+}
+
+:root{
+  --bg:#070812;
+  --panel:#10121c;
+  --panel2:#151827;
+  --line:#252a3c;
+  --text:#f4f6ff;
+  --muted:#8991aa;
+  --blue:#4f7cff;
+  --cyan:#16d9ff;
+  --green:#19d889;
+  --red:#ff5570;
+  --yellow:#ffc857;
+}
+
+
+body{
+  margin:0;
+  background:
+    radial-gradient(
+      circle at 15% 0%,
+      #17234b 0,
+      #070812 34%,
+      #05060d 100%
+    );
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial;
+  color:var(--text);
+  min-height:100vh;
+}
+
+
+.app{
+  max-width:1180px;
+  margin:auto;
+  padding:24px;
+}
+
+
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:22px;
+}
+
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+
+.logo{
+  width:48px;
+  height:48px;
+  border-radius:15px;
+  background:
+    linear-gradient(
+      135deg,
+      #4f5cff,
+      #13cfff
+    );
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  box-shadow:
+    0 12px 35px #2461ff44;
+}
+
+
+h1{
+  margin:0;
+  font-size:27px;
+  letter-spacing:-.7px;
+}
+
+
+.sub{
+  color:var(--muted);
+  margin-top:4px;
+  font-size:14px;
+}
+
+
+.live{
+  border:1px solid #203d35;
+  background:#0b1d19;
+  color:#43e6a3;
+  border-radius:999px;
+  padding:9px 13px;
+  font-size:12px;
+  font-weight:800;
+}
+
+
+.grid{
+  display:grid;
+  grid-template-columns:
+    repeat(4,1fr);
+  gap:13px;
+  margin-bottom:18px;
+}
+
+
+.stat{
+  background:
+    linear-gradient(
+      145deg,
+      #111522,
+      #0c0e16
+    );
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:17px;
+  box-shadow:
+    0 18px 50px #0003;
+}
+
+
+.stat span{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-weight:800;
+}
+
+
+.stat strong{
+  display:block;
+  font-size:28px;
+  margin-top:8px;
+}
+
+
+.wrap{
+  background:
+    linear-gradient(
+      145deg,
+      #11131d,
+      #0d0f17
+    );
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:
+    0 25px 80px #0005;
+}
+
+
+.toolbar{
+  padding:18px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+}
+
+
+.search{
+  flex:1;
+  min-width:230px;
+  background:#090b12;
+  border:1px solid #2a3044;
+  color:#fff;
+  border-radius:13px;
+  padding:13px 15px;
+  outline:none;
+}
+
+
+.tabs{
+  display:flex;
+  gap:7px;
+}
+
+
+.tab{
+  border:1px solid #2a3044;
+  background:#0c0f18;
+  color:#9ba4bd;
+  border-radius:11px;
+  padding:10px 13px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+
+.tab.active{
+  background:#182450;
+  border-color:#4f65d8;
+  color:#fff;
+}
+
+
+.list{
+  padding:10px 16px;
+}
+
+
+.card{
+  display:grid;
+  grid-template-columns:
+    1.7fr 1fr 1fr auto;
+  align-items:center;
+  gap:18px;
+  padding:18px 10px;
+  border-bottom:1px solid #202438;
+}
+
+
+.card:last-child{
+  border-bottom:0;
+}
+
+
+.title{
+  font-weight:800;
+  font-size:15px;
+}
+
+
+.meta{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+
+.id{
+  font-family:
+    ui-monospace,
+    monospace;
+  background:#090b12;
+  border:1px solid #242a3b;
+  padding:8px 9px;
+  border-radius:9px;
+  color:#dbe1f5;
+  font-size:12px;
+  display:inline-block;
+}
+
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+}
+
+
+.pending{
+  background:#2a2110;
+  color:#ffd477;
+  border:1px solid #59451d;
+}
+
+
+.approved{
+  background:#0a2a20;
+  color:#32e69a;
+  border:1px solid #165d47;
+}
+
+
+.rejected{
+  background:#2b1019;
+  color:#ff7188;
+  border:1px solid #652334;
+}
+
+
+.actions{
+  display:flex;
+  gap:7px;
+  justify-content:flex-end;
+}
+
+
+.btn{
+  border:0;
+  border-radius:10px;
+  padding:10px 12px;
+  font-weight:800;
+  cursor:pointer;
+  color:#fff;
+}
+
+
+.approve{
+  background:
+    linear-gradient(
+      135deg,
+      #13b879,
+      #0d9160
+    );
+}
+
+
+.reject{
+  background:#32121c;
+  color:#ff7d92;
+  border:1px solid #642637;
+}
+
+
+.view{
+  background:#1a1f30;
+  border:1px solid #30374c;
+}
+
+
+.empty{
+  padding:45px 20px;
+  text-align:center;
+  color:var(--muted);
+  display:none;
+}
+
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:#0009;
+  backdrop-filter:blur(8px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:5;
+}
+
+
+.modal.open{
+  display:flex;
+}
+
+
+.box{
+  width:min(650px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#10131d;
+  border:1px solid #30364a;
+  border-radius:22px;
+  padding:22px;
+  box-shadow:
+    0 30px 100px #0008;
+}
+
+
+.box h2{
+  margin:0 0 5px;
+}
+
+
+.details{
+  display:grid;
+  grid-template-columns:
+    1fr 1fr;
+  gap:11px;
+  margin-top:18px;
+}
+
+
+.field{
+  background:#0a0d15;
+  border:1px solid #242a3b;
+  border-radius:12px;
+  padding:12px;
+}
+
+
+.field small{
+  display:block;
+  color:#727b96;
+  font-size:10px;
+  text-transform:uppercase;
+  font-weight:800;
+  margin-bottom:5px;
+}
+
+
+.field div{
+  word-break:break-word;
+  font-size:13px;
+}
+
+
+.close{
+  margin-top:18px;
+  width:100%;
+  background:#1b2030;
+  border:1px solid #30374b;
+  color:#fff;
+  padding:12px;
+  border-radius:12px;
+  font-weight:800;
+}
+
+
+.firebaseStatus{
+  margin-top:6px;
+  color:#43e6a3;
+  font-size:11px;
+  font-weight:700;
+}
+
+
+@media(max-width:800px){
+
+  .grid{
+    grid-template-columns:
+      1fr 1fr;
+  }
+
+  .card{
+    grid-template-columns:
+      1fr 1fr;
+  }
+
+  .actions{
+    justify-content:flex-start;
+  }
+
+}
+
+
+@media(max-width:520px){
+
+  .app{
+    padding:14px;
+  }
+
+  .grid{
+    grid-template-columns:
+      1fr 1fr;
+  }
+
+  .card{
+    grid-template-columns:
+      1fr;
+  }
+
+  .details{
+    grid-template-columns:
+      1fr;
+  }
+
+  .top{
+    align-items:flex-start;
+  }
+
+  .live{
+    display:none;
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+  <div class="top">
+
+    <div class="brand">
+
+      <div class="logo">
+        ✓
+      </div>
+
+      <div>
+
+        <h1>
+          Approve Center
+        </h1>
+
+        <div class="sub">
+          Review and manage incoming app requests
+        </div>
+
+        <div class="firebaseStatus">
+          ● Firebase Connected
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="live">
+      ● SYSTEM ONLINE
+    </div>
+
+  </div>
+
+
+
+  <div class="grid">
+
+    <div class="stat">
+      <span>Total Requests</span>
+      <strong id="total">0</strong>
+    </div>
+
+
+    <div class="stat">
+      <span>Pending</span>
+      <strong id="pending">0</strong>
+    </div>
+
+
+    <div class="stat">
+      <span>Approved</span>
+      <strong id="approved">0</strong>
+    </div>
+
+
+    <div class="stat">
+      <span>Rejected</span>
+      <strong id="rejected">0</strong>
+    </div>
+
+  </div>
+
+
+
+  <div class="wrap">
+
+
+    <div class="toolbar">
+
+      <input
+        id="search"
+        class="search"
+        placeholder="Search by app title or App ID..."
+      >
+
+
+      <div class="tabs">
+
+        <button
+          class="tab active"
+          data-filter="all"
+        >
+          All
+        </button>
+
+
+        <button
+          class="tab"
+          data-filter="pending"
+        >
+          Pending
+        </button>
+
+
+        <button
+          class="tab"
+          data-filter="approved"
+        >
+          Approved
+        </button>
+
+
+        <button
+          class="tab"
+          data-filter="rejected"
+        >
+          Rejected
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div
+      id="list"
+      class="list"
+    ></div>
+
+
+    <div
+      id="empty"
+      class="empty"
+    >
+      No matching requests found.
+    </div>
+
+
+  </div>
+
+
+</div>
+
+
+
+<div
+  id="modal"
+  class="modal"
+>
+
+
+  <div class="box">
+
+
+    <h2 id="mTitle">
+      Request Details
+    </h2>
+
+
+    <div
+      class="sub"
+      id="mId"
+    ></div>
+
+
+    <div
+      class="details"
+      id="details"
+    ></div>
+
+
+    <button
+      class="close"
+      id="closeModal"
+    >
+      Close
+    </button>
+
+
+  </div>
+
+
+</div>
+
+
+
+<script type="module">
+
+
+/* =====================================
+   FIREBASE IMPORTS
+===================================== */
+
+import {
+  initializeApp
+}
+from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+
+import {
+  getDatabase,
+  ref,
+  onValue,
+  update
+}
+from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+
+/* =====================================
+   FIREBASE CONFIG
+===================================== */
+
+const firebaseConfig = {
+
+  apiKey:
+    "AIzaSyDiVAiDOJSYeNtTb3rBlqheqGxNZwZd8po",
+
+  authDomain:
+    "zack-aed86.firebaseapp.com",
+
+  databaseURL:
+    "https://zack-aed86-default-rtdb.firebaseio.com",
+
+  projectId:
+    "zack-aed86",
+
+  storageBucket:
+    "zack-aed86.firebasestorage.app",
+
+  messagingSenderId:
+    "3231686383",
+
+  appId:
+    "1:3231686383:web:1de10425908375348b051a",
+
+  measurementId:
+    "G-6HYJV5T7HV"
+
+};
+
+
+
+/* =====================================
+   INITIALIZE FIREBASE
+===================================== */
+
+const app =
+  initializeApp(firebaseConfig);
+
+
+const db =
+  getDatabase(app);
+
+
+
+/* =====================================
+   VARIABLES
+===================================== */
+
+let requests = [];
+
+let filter = "all";
+
+
+
+/* =====================================
+   HTML ESCAPE
+===================================== */
+
+function esc(value){
+
+  return String(value ?? "")
+    .replace(
+      /[&<>"']/g,
+      function(m){
+
+        return {
+
+          "&":"&amp;",
+          "<":"&lt;",
+          ">":"&gt;",
+          '"':"&quot;",
+          "'":"&#039;"
+
+        }[m];
+
+      }
+    );
+
+}
+
+
+
+/* =====================================
+   STATUS BADGE
+===================================== */
+
+function badge(status){
+
+  if(status === "approved"){
+
+    return `
+      <span class="badge approved">
+        ✓ Approved
+      </span>
+    `;
+
+  }
+
+
+  if(status === "rejected"){
+
+    return `
+      <span class="badge rejected">
+        ✕ Rejected
+      </span>
+    `;
+
+  }
+
+
+  return `
+    <span class="badge pending">
+      ● Pending
+    </span>
+  `;
+
+}
+
+
+
+/* =====================================
+   FIREBASE LISTENER
+===================================== */
+
+const requestsRef =
+  ref(db,"requests");
+
+
+onValue(
+
+  requestsRef,
+
+  function(snapshot){
+
+    const data =
+      snapshot.val();
+
+
+    if(!data){
+
+      requests = [];
+
+    }
+
+    else{
+
+      requests =
+        Object.entries(data)
+        .map(
+          function(entry){
+
+            const key =
+              entry[0];
+
+            const value =
+              entry[1];
+
+            return {
+
+              firebaseKey:key,
+
+              ...value
+
+            };
+
+          }
+        );
+
+    }
+
+
+    render();
+
+  },
+
+
+  function(error){
+
+    console.error(error);
+
+
+    alert(
+      "Firebase connection error:\n" +
+      error.message
+    );
+
+  }
+
+);
+
+
+
+/* =====================================
+   RENDER REQUESTS
+===================================== */
+
+function render(){
+
+  const search =
+    document.getElementById("search");
+
+
+  const query =
+    search
+      .value
+      .toLowerCase()
+      .trim();
+
+
+  const filtered =
+    requests.filter(
+
+      function(request){
+
+        const matchesFilter =
+          filter === "all" ||
+          request.status === filter;
+
+
+        const searchText =
+          (
+            (request.title || "") +
+            " " +
+            (request.appTitle || "") +
+            " " +
+            (request.id || "") +
+            " " +
+            (request.appId || "")
+          )
+          .toLowerCase();
+
+
+        return (
+          matchesFilter &&
+          searchText.includes(query)
+        );
+
+      }
+
+    );
+
+
+  const list =
+    document.getElementById("list");
+
+
+  list.innerHTML =
+    filtered
+      .map(
+
+        function(request){
+
+          const index =
+            requests.indexOf(request);
+
+
+          const appId =
+            request.appId ||
+            request.id ||
+            "No App ID";
+
+
+          const title =
+            request.appTitle ||
+            request.title ||
+            "Untitled";
+
+
+          const time =
+            request.time ||
+            request.createdAt ||
+            "";
+
+
+          let buttons = `
+
+            <button
+              class="btn view"
+              data-action="view"
+              data-index="${index}"
+            >
+              View
+            </button>
+
+          `;
+
+
+          if(request.status === "pending"){
+
+            buttons += `
+
+              <button
+                class="btn approve"
+                data-action="approve"
+                data-index="${index}"
+              >
+                Approve
+              </button>
+
+
+              <button
+                class="btn reject"
+                data-action="reject"
+                data-index="${index}"
+              >
+                Reject
+              </button>
+
+            `;
+
+          }
+
+
+          return `
+
+            <div class="card">
+
+              <div>
+
+                <div class="title">
+                  ${esc(title)}
+                </div>
+
+                <div class="meta">
+                  ${esc(
+                    request.owner ||
+                    "Request Admin"
+                  )}
+                  •
+                  ${esc(time)}
+                </div>
+
+              </div>
+
+
+              <div>
+
+                <span class="id">
+                  ${esc(appId)}
+                </span>
+
+              </div>
+
+
+              <div>
+
+                ${badge(
+                  request.status
+                )}
+
+              </div>
+
+
+              <div class="actions">
+
+                ${buttons}
+
+              </div>
+
+            </div>
+
+          `;
+
+        }
+
+      )
+      .join("");
+
+
+  document.getElementById("empty")
+    .style.display =
+      filtered.length === 0
+        ? "block"
+        : "none";
+
+
+  document.getElementById("total")
+    .textContent =
+      requests.length;
+
+
+  document.getElementById("pending")
+    .textContent =
+      requests.filter(
+        function(r){
+          return r.status === "pending";
+        }
+      ).length;
+
+
+  document.getElementById("approved")
+    .textContent =
+      requests.filter(
+        function(r){
+          return r.status === "approved";
+        }
+      ).length;
+
+
+  document.getElementById("rejected")
+    .textContent =
+      requests.filter(
+        function(r){
+          return r.status === "rejected";
+        }
+      ).length;
+
+}
+
+
+
+/* =====================================
+   SEARCH
+===================================== */
+
+document
+  .getElementById("search")
+  .addEventListener(
+    "input",
+    render
+  );
+
+
+
+/* =====================================
+   FILTER BUTTONS
+===================================== */
+
+document
+  .querySelectorAll(".tab")
+  .forEach(
+
+    function(button){
+
+      button.addEventListener(
+
+        "click",
+
+        function(){
+
+          filter =
+            button.dataset.filter;
+
+
+          document
+            .querySelectorAll(".tab")
+            .forEach(
+              function(tab){
+                tab.classList.remove(
+                  "active"
+                );
+              }
+            );
+
+
+          button.classList.add(
+            "active"
+          );
+
+
+          render();
+
+        }
+
+      );
+
+    }
+
+  );
+
+
+
+/* =====================================
+   BUTTON ACTIONS
+===================================== */
+
+document
+  .getElementById("list")
+  .addEventListener(
+
+    "click",
+
+    function(event){
+
+      const button =
+        event.target.closest(
+          "button"
+        );
+
+
+      if(!button){
+        return;
+      }
+
+
+      const index =
+        Number(
+          button.dataset.index
+        );
+
+
+      const action =
+        button.dataset.action;
+
+
+      if(action === "view"){
+
+        viewRequest(index);
+
+      }
+
+
+      if(action === "approve"){
+
+        changeStatus(
+          index,
+          "approved"
+        );
+
+      }
+
+
+      if(action === "reject"){
+
+        changeStatus(
+          index,
+          "rejected"
+        );
+
+      }
+
+    }
+
+  );
+
+
+
+/* =====================================
+   APPROVE / REJECT
+===================================== */
+
+async function changeStatus(
+  index,
+  newStatus
+){
+
+  const request =
+    requests[index];
+
+
+  if(!request){
+
+    alert(
+      "Request not found."
+    );
+
+    return;
+
+  }
+
+
+  if(!request.firebaseKey){
+
+    alert(
+      "Firebase record key not found."
+    );
+
+    return;
+
+  }
+
+
+  const appId =
+    request.appId ||
+    request.id ||
+    "this App ID";
+
+
+  const actionText =
+    newStatus === "approved"
+      ? "approve"
+      : "reject";
+
+
+  const confirmed =
+    confirm(
+      "Are you sure you want to " +
+      actionText +
+      " " +
+      appId +
+      "?"
+    );
+
+
+  if(!confirmed){
+
+    return;
+
+  }
+
+
+  try{
+
+    await update(
+
+      ref(
+        db,
+        "requests/" +
+        request.firebaseKey
+      ),
+
+      {
+
+        status:newStatus
+
+      }
+
+    );
+
+
+    alert(
+
+      newStatus === "approved"
+
+        ? "✅ " +
+          appId +
+          " approved successfully!"
+
+        : "❌ " +
+          appId +
+          " rejected successfully!"
+
+    );
+
+  }
+
+
+  catch(error){
+
+    console.error(error);
+
+
+    alert(
+      "❌ Firebase update failed:\n" +
+      error.message
+    );
+
+  }
+
+}
+
+
+
+/* =====================================
+   VIEW DETAILS
+===================================== */
+
+function viewRequest(index){
+
+  const request =
+    requests[index];
+
+
+  if(!request){
+    return;
+  }
+
+
+  const title =
+    request.appTitle ||
+    request.title ||
+    "Untitled";
+
+
+  const appId =
+    request.appId ||
+    request.id ||
+    "";
+
+
+  document
+    .getElementById("mTitle")
+    .textContent =
+      title;
+
+
+  document
+    .getElementById("mId")
+    .textContent =
+      appId;
+
+
+
+  const fields = [
+
+    [
+      "Status",
+      request.status ||
+      "pending"
+    ],
+
+    [
+      "App ID",
+      appId
+    ],
+
+    [
+      "App Title",
+      title
+    ],
+
+    [
+      "Registration URL",
+      request.registerUrl ||
+      "N/A"
+    ],
+
+    [
+      "Deposit URL",
+      request.depositUrl ||
+      "N/A"
+    ],
+
+    [
+      "Win Go URL",
+      request.wingoUrl ||
+      "N/A"
+    ],
+
+    [
+      "Telegram URL",
+      request.telegramUrl ||
+      "N/A"
+    ],
+
+    [
+      "Image URL",
+      request.imageUrl ||
+      "N/A"
+    ],
+
+    [
+      "Minimum Deposit",
+      request.minDeposit ||
+      "N/A"
+    ],
+
+    [
+      "UPI ID",
+      request.upiId ||
+      "N/A"
+    ],
+
+    [
+      "Admin Note",
+      request.note ||
+      "N/A"
+    ],
+
+    [
+      "Created",
+      request.time ||
+      request.createdAt ||
+      "N/A"
+    ]
+
+  ];
+
+
+
+  document
+    .getElementById("details")
+    .innerHTML =
+
+      fields
+        .map(
+
+          function(field){
+
+            return `
+
+              <div class="field">
+
+                <small>
+                  ${esc(field[0])}
+                </small>
+
+                <div>
+                  ${esc(field[1])}
+                </div>
+
+              </div>
+
+            `;
+
+          }
+
+        )
+        .join("");
+
+
+
+  document
+    .getElementById("modal")
+    .classList
+    .add("open");
+
+}
+
+
+
+/* =====================================
+   CLOSE MODAL
+===================================== */
+
+document
+  .getElementById("closeModal")
+  .addEventListener(
+
+    "click",
+
+    function(){
+
+      document
+        .getElementById("modal")
+        .classList
+        .remove("open");
+
+    }
+
+  );
+
+
+document
+  .getElementById("modal")
+  .addEventListener(
+
+    "click",
+
+    function(event){
+
+      if(
+        event.target ===
+        document.getElementById("modal")
+      ){
+
+        document
+          .getElementById("modal")
+          .classList
+          .remove("open");
+
+      }
+
+    }
+
+  );
+
+
+
+/* =====================================
+   INITIAL RENDER
+===================================== */
+
+render();
+
+</script>
+
+
+</body>
+
+</html>
